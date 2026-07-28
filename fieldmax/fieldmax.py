@@ -367,6 +367,21 @@ class FieldMax:
         return 0.0 if latest is None else latest
 
 
+    #Helper function to make some options easier to change
+    def get_set_wavelength(self,wavelength=0) -> int: #reutrns wavelength in nm
+        """Returns the current set wavelength.
+        
+        If called with a value sets the wavelength to that value.
+        """
+        if wavelength != 0:
+            reply = self.send_reply('WOO'+str(wavelength))
+        else:
+            reply = self.send_reply('WOO')
+        (setw,minw,maxw) = reply.split(',')
+        return(int(setw))
+                                    
+    
+
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO)
     with FieldMax() as fm:
